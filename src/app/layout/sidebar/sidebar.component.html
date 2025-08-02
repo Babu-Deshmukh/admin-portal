@@ -1,0 +1,22 @@
+<mat-nav-list class="sidebar">
+  <img src="assets/images/logos/23.jpg" class="logo" />
+
+  <div class="menu-item" *ngFor="let r of route">
+    <a [routerLink]="r.route" routerLinkActive="active">{{r.displayName}}</a>
+  </div>
+
+  <div class="bottom-menu">
+    <div class="bottom-menu-item">
+      <mat-icon>settings</mat-icon>
+      <a routerLink="/settings" routerLinkActive="active" class="submenu">Settings</a>
+    </div>
+    <div class="bottom-menu-item">
+      <mat-icon>help</mat-icon>
+      <a routerLink="/help" routerLinkActive="active" class="submenu">Help</a>
+    </div>
+    <div class="bottom-menu-item">
+      <mat-icon>logout</mat-icon>
+      <a (click)="logoutUser()" routerLinkActive="active" class="submenu">Logout</a>
+    </div>
+  </div>
+</mat-nav-list>

@@ -1,0 +1,34 @@
+<div class="dashboard-card">
+  <div class="card-content">
+    <div class="details">
+      <h2>WELCOME, <span class="name">{{user.firstName}}</span> !</h2>
+
+      <div class="info-grid">
+        <div class="info-group">
+          <p>Name</p>
+          <strong>{{user.firstName}} {{user.maidenName}} {{user.lastName}}</strong>
+        </div>
+        <div class="info-group">
+          <p>E-mail</p>
+          <strong>{{user.email}}</strong>
+        </div>
+        <div class="info-group">
+          <p>Gender</p>
+          <strong>{{user.gender}}</strong>
+        </div>
+        <div class="info-group">
+          <p>Contact Number</p>
+          <strong>{{user.phone}}</strong>
+        </div>
+        <div class="info-group">
+          <button class="logout" (click)="logout()">Logout</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="profile-area">
+      <img src={{user.image}} alt="Profile" class="avatar" />
+      <mat-icon class="settings-icon">settings</mat-icon>
+    </div>
+  </div>
+</div>

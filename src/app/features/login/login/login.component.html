@@ -1,0 +1,37 @@
+<div class="login-wrapper">
+  <div class="login-box">
+    <img src="assets/images/logos/23.jpg" alt="Logo" class="logo" />
+    <h2>WELCOME BACK</h2>
+    <p class="subtitle">Please login to your account</p>
+
+    <form [formGroup]="loginForm">
+      <!-- Username -->
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Username</mat-label>
+        <mat-icon matPrefix>person</mat-icon>
+        <input matInput formControlName="userName" placeholder="Enter your username" />
+      </mat-form-field>
+
+      <!-- Password -->
+      <mat-form-field appearance="fill" class="full-width">
+        <mat-label>Password</mat-label>
+        <mat-icon matPrefix>lock</mat-icon>
+        <input matInput type="password" formControlName="passWord" placeholder="Enter your password" />
+      </mat-form-field>
+
+      <div class="options">
+        <mat-checkbox>Remember Me</mat-checkbox>
+        <a class="forgot">Forgot password?</a>
+      </div>
+
+      <button mat-raised-button color="primary" class="login-btn" type="submit" (click)="onLogin()"
+      [disabled]="loginForm.invalid || disableButton">
+        <mat-icon>login</mat-icon>&nbsp; LOGIN
+      </button>
+    </form>
+
+    <p class="signup-text">
+      Don't have an account? <a class="signup">Sign up.</a>
+    </p>
+  </div>
+</div>
