@@ -1,0 +1,38 @@
+<div class="card-container">
+  <div class="card-content">
+    <p class="card-title">Product Table</p>
+
+    <div class="table-container" *ngIf="products">
+      <table class="styled-table">
+        <thead>
+          <tr>
+            <th (click)="sortById()" style="cursor: pointer;">ID
+              <span *ngIf="sortID === 'asc'">⬆️</span>
+              <span *ngIf="sortID === 'desc'">⬇️</span>
+            </th>
+            <th>Title</th>
+            <th>Description</th>
+            <th>Category</th>
+            <th (click)="sortByPrice()" style="cursor: pointer;">Rrice(USD)
+              <span *ngIf="sortPrice === 'asc'">⬆️</span>
+              <span *ngIf="sortPrice === 'desc'">⬇️</span>
+            </th>
+            <th class="text-center">Image</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of products">
+            <td>{{user.id}}</td>
+            <td>{{user.title}}</td>
+            <td>{{user.description}}</td>
+            <td>{{user.category}}</td>
+            <td>${{user.price}}</td>
+            <td>
+              <img [src]="user.images[0]" class="image">
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

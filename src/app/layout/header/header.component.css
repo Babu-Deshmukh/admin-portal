@@ -1,0 +1,21 @@
+.header {
+	 display: flex;
+	 justify-content: space-between;
+   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15); /* Bottom shadow */
+  z-index: 10;
+  position: relative; /* Ensure it stacks above the content */
+}
+ .header .page-title {
+	 font-weight: 500;
+	 font-size: 1rem;
+}
+ .header .spacer {
+	 flex: 1;
+}
+ .header .profile {
+	 width: 36px;
+	 height: 36px;
+	 border-radius: 50%;
+	 margin-left: 1rem;
+}
+ 

@@ -1,0 +1,45 @@
+<div class="card-container">
+  <div class="card-content">
+    <p class="card-title">User Table</p>
+    <input type="text" [formControl]="searchControl" class="form-control search-field" placeholder="Search name ...">
+    <div class="table-container">
+      <table class="styled-table" *ngIf="filteredUsers.length > 0; else noUsers">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>First Name</th>
+            <th>Last Name</th>
+            <th>Gender</th>
+            <th>EmailID</th>
+            <th>Phone Number</th>
+            <th>Birth Date</th>
+            <th class="text-center">Image</th>
+            <th class="text-center">Edit</th>
+            <th>Details</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let user of filteredUsers">
+            <td>{{user.id}}</td>
+            <td>{{user.firstName}}</td>
+            <td>{{user.lastName}}</td>
+            <td>{{user.gender}}</td>
+            <td>{{user.email}}</td>
+            <td>{{user.phone}}</td>
+            <td>{{user.birthDate}}</td>
+            <td>
+              <img [src]="user.image" class="image">
+            </td>
+            <td>
+              <button class="editChip">Edit</button>
+            </td>
+            <td>View Details</td>
+          </tr>
+        </tbody>
+      </table>
+      <ng-template #noUsers>
+        <div class="no-users-message">No users found.</div>
+      </ng-template>
+    </div>
+  </div>
+</div>
